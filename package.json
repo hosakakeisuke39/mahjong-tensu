@@ -6,10 +6,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc",
+    "typecheck": "tsc && tsc -p tsconfig.worker.json",
     "test": "vitest run",
     "deploy": "npm run build && wrangler deploy",
-    "crosscheck": "vitest run scripts/crosscheck.test.ts --dir scripts"
+    "crosscheck": "SCRIPTS=1 vitest run scripts/crosscheck.test.ts",
+    "dev:api": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
+    "test:api": "SCRIPTS=1 vitest run scripts/api.e2e.test.ts"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +21,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

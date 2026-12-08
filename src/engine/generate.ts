@@ -19,6 +19,15 @@ export interface Problem {
 type Rng = () => number;
 const pick = <T,>(rng: Rng, a: T[]): T => a[Math.floor(rng() * a.length)];
 const chance = (rng: Rng, p: number) => rng() < p;
+/** どの実行環境でも同じ結果になるシャッフル（Fisher-Yates） */
+function shuffle<T>(rng: Rng, a: T[]): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
 
 interface GGroup {
   kind: 'seq' | 'trip';
@@ -89,7 +98,7 @@ function buildGroups(rng: Rng, theme: Theme, counts: number[]): { groups: GGroup
     case 'iipeikou': { const t = pick(rng, ALL.filter((i) => i < 27 && i % 9 <= 6)); take({ kind: 'seq', tile: t }); take({ kind: 'seq', tile: t }); break; }
     case 'yakuhai': take({ kind: 'trip', tile: pick(rng, [HAKU, HATSU, CHUN, EAST, EAST + 1, EAST + 2, EAST + 3]) }); break;
     case 'daisangen': for (const d of [HAKU, HATSU, CHUN]) take({ kind: 'trip', tile: d }); break;
-    case 'shousuushii': { const ws = [0, 1, 2, 3].sort(() => rng() - 0.5); for (const w of ws.slice(0, 3)) take({ kind: 'trip', tile: EAST + w }); break; }
+    case 'shousuushii': { const ws = shuffle(rng, [0, 1, 2, 3]); for (const w of ws.slice(0, 3)) take({ kind: 'trip', tile: EAST + w }); break; }
   }
   const seqOk = !['toitoi', 'suuankou', 'tsuuiisou', 'chinroutou'].includes(theme);
   const seqBias = theme === 'pinfu' ? 1 : theme === 'toitoi' || theme === 'suuankou' ? 0 : theme === 'chanta' ? 0.6 : 0.65;
@@ -161,7 +170,7 @@ function buildHand(rng: Rng, level: Level): Hand | null {
   const melds: Meld[] = [];
 
   if (theme === 'chiitoi') {
-    const ids = ALL.filter(() => true).sort(() => rng() - 0.5).slice(0, 7);
+    const ids = shuffle(rng, ALL).slice(0, 7);
     for (const id of ids) { concealed.push({ id }, { id }); counts[id] -= 2; }
   } else if (theme === 'kokushi') {
     const orph = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
@@ -179,7 +188,7 @@ function buildHand(rng: Rng, level: Level): Hand | null {
     const { groups, pair } = built;
     const closedOnly = ['pinfu', 'iipeikou', 'suuankou'].includes(theme);
     const nOpen = closedOnly ? 0 : chance(rng, level === 'easy' ? 0 : 0.6) ? 1 + Math.floor(rng() * o.maxOpen) : 0;
-    const order = groups.map((_, i) => i).sort(() => rng() - 0.5);
+    const order = shuffle(rng, groups.map((_, i) => i));
     const openIdx = new Set(order.slice(0, Math.min(nOpen, o.maxOpen)));
     groups.forEach((g, i) => {
       const tiles = g.kind === 'seq' ? [g.tile, g.tile + 1, g.tile + 2].map((id) => ({ id })) : [g.tile, g.tile, g.tile].map((id) => ({ id }));

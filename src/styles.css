@@ -314,3 +314,95 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .shake, .play.g3, .play.g4::before, .rays, .flash { animation: none !important; }
   .flash { display: none; }
 }
+
+/* ---------- 追加：共通 ---------- */
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+.btn.daily-btn {
+  font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--ink);
+  background: linear-gradient(180deg, #ffe066, var(--gold) 55%, #d99a00); border-color: #fff0b3; box-shadow: 0 4px 0 #7a5600;
+}
+.btn:disabled { opacity: 0.45; }
+.notice {
+  position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 40; width: min(520px, calc(100vw - 24px));
+  background: #3a0a0e; border: 2px solid var(--red); border-radius: 12px; padding: 12px 16px; font-weight: 700; cursor: pointer;
+}
+.loading, .empty, .played { color: var(--muted); text-align: center; margin: 24px 0; }
+.error { color: #ffb3b3; font-weight: 700; }
+.loading-screen { justify-content: center; }
+.loading-screen .loading { font-family: var(--display); font-size: 1.6rem; color: var(--gold); animation: blink 0.8s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.practice { margin: 0; font-size: 0.78rem; color: #ffcf99; }
+.judging { font-family: var(--display); font-size: 1.6rem; color: var(--muted); align-self: center; }
+.seg { display: flex; background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 10px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 9px 4px; font-weight: 900; cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+.seg button.on { background: var(--gold); color: var(--ink); }
+.row.bottom { margin-top: auto; }
+
+/* ---------- 早見表 ---------- */
+.table-screen h2, .daily h2, .ranking h2, .name-entry h2 { font-family: var(--display); font-weight: 400; color: var(--gold); margin: 8px 0 10px; font-size: 1.6rem; }
+.table-note { font-size: 0.78rem; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+.score-table-wrap { overflow-x: auto; }
+.score-table, .limit-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.score-table th, .score-table td, .limit-table th, .limit-table td { border: 1px solid rgba(255, 255, 255, 0.12); padding: 4px 3px; text-align: center; }
+.score-table thead th { background: rgba(0, 0, 0, 0.35); font-size: 0.85rem; }
+.score-table tbody th { background: rgba(0, 0, 0, 0.25); font-size: 0.85rem; white-space: nowrap; }
+.score-table td span { display: block; line-height: 1.35; }
+.score-table .ron, .limit-table .ron { font-weight: 900; font-size: 0.92rem; }
+.score-table .tsumo, .limit-table .tsumo { font-size: 0.72rem; color: var(--muted); }
+.score-table td.mangan { background: rgba(255, 194, 26, 0.16); }
+.score-table td.mangan .ron { color: var(--gold); }
+.limit-table { margin-top: 12px; }
+.limit-table th { text-align: left; font-size: 0.9rem; }
+.limit-table th small { display: block; color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+.limit-table .tsumo { font-size: 0.82rem; }
+.table-tips { font-size: 0.8rem; color: var(--muted); padding-left: 1.2em; line-height: 1.7; }
+
+/* ---------- デイリー・名前 ---------- */
+.daily { gap: 12px; }
+.daily-card { background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(255, 194, 26, 0.4); border-radius: 16px; padding: 16px; line-height: 1.7; }
+.daily-date { font-family: var(--display); font-size: 1.5rem; margin: 0; }
+.daily-level { margin: 4px 0 8px; font-weight: 700; }
+.daily-level b { font-family: var(--display); font-weight: 400; font-size: 2rem; color: var(--gold); margin-left: 6px; }
+.daily-level b.lv-oni { color: #ff6b6b; }
+.daily-card ul { margin: 0; padding-left: 1.2em; }
+.daily-tag { font-size: 1.1rem; color: var(--gold); }
+.name-entry { gap: 14px; }
+.name-entry p { color: var(--muted); margin: 0; line-height: 1.6; }
+.name-input {
+  font: inherit; font-size: 1.4rem; font-weight: 900; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--gold);
+  background: #021009; color: var(--text); width: 100%;
+}
+.name-input.small { font-size: 1rem; padding: 8px 10px; flex: 1; }
+.name-entry .row { margin-top: auto; }
+
+/* ---------- ランキング ---------- */
+.ranking { gap: 4px; }
+.seg.tabs4 button { font-size: 0.82rem; }
+.daily-sub { margin: 0 0 8px; color: var(--muted); font-weight: 700; }
+.my-rank { margin: 4px 0 10px; }
+.my-rank b { color: var(--gold); }
+.rank-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 4px; }
+.rank-list li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.22); border-radius: 10px; padding: 8px 12px; }
+.rank-list .rk { font-family: var(--display); font-size: 1.2rem; text-align: center; }
+.rank-list .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-list .vl { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.rank-list li.top1 .rk { color: var(--gold); text-shadow: 2px 2px 0 var(--red); font-size: 1.5rem; }
+.rank-list li.top2 .rk { color: #e3e8ea; }
+.rank-list li.top3 .rk { color: #e6a26b; }
+.rank-list li.me { outline: 2px solid var(--gold); background: rgba(255, 194, 26, 0.14); }
+.name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.name-row b { color: var(--gold); }
+
+/* ---------- 世界順位の発表 ---------- */
+.world-rank { display: flex; flex-direction: column; align-items: center; animation: pop 0.55s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.wr-label { font-weight: 900; color: var(--muted); }
+.wr-num { font-family: var(--display); font-size: clamp(3.2rem, 18vw, 5rem); line-height: 1; color: #fff; text-shadow: 4px 4px 0 var(--red); }
+.wr-num small { font-size: 0.45em; }
+.wr-of { color: var(--muted); font-weight: 700; }
+.world-rank.r10 .wr-num { color: var(--gold); }
+.world-rank.r3 .wr-num { color: var(--gold); text-shadow: 4px 4px 0 var(--red), 0 0 30px var(--gold-2); }
+.world-rank.r1 .wr-num {
+  background: var(--rainbow); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(4px 4px 0 #000) drop-shadow(0 0 18px #fff); animation: rainbow 0.6s linear infinite;
+}
+.result-buttons .row .btn { padding: 12px 6px; white-space: nowrap; font-size: 0.92rem; }

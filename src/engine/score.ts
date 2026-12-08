@@ -139,7 +139,7 @@ interface Payment {
   total: number;
 }
 
-function basicPoints(han: number, fu: number, yakumanCount: number): { base: number; limit: string } {
+export function basicPoints(han: number, fu: number, yakumanCount: number): { base: number; limit: string } {
   if (yakumanCount > 0) {
     const names = ['', '役満', 'ダブル役満', 'トリプル役満', '四倍役満', '五倍役満', '六倍役満'];
     return { base: 8000 * yakumanCount, limit: names[yakumanCount] ?? `${yakumanCount}倍役満` };
@@ -153,7 +153,7 @@ function basicPoints(han: number, fu: number, yakumanCount: number): { base: num
   return { base: b, limit: '' };
 }
 
-function payments(base: number, dealer: boolean, tsumo: boolean, honba: number): Payment {
+export function payments(base: number, dealer: boolean, tsumo: boolean, honba: number): Payment {
   if (!tsumo) {
     const p = ceil100(base * (dealer ? 6 : 4));
     return { payRon: p + 300 * honba, base: p, honbaPts: 300 * honba, total: p + 300 * honba };

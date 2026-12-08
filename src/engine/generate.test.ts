@@ -24,3 +24,14 @@ describe('問題生成', () => {
     });
   }
 });
+
+describe('再現性', () => {
+  it('同じシードなら同じ問題', async () => {
+    const { problemAt } = await import('../game/rules');
+    for (const level of ['easy', 'normal', 'hard', 'oni'] as const) {
+      const a = problemAt({ level, seed: 12345 }, 3);
+      const b = problemAt({ level, seed: 12345 }, 3);
+      expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    }
+  });
+});

@@ -1,9 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mahjong-tensu",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // データベースの近くで Worker を動かして、1回答あたりの待ち時間を減らす
+  "placement": { "mode": "smart" },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // テーブルは migrations/ の SQL で作成済み
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mahjong-tensu",
+      "database_id": "fd6d0db1-9565-4daf-b869-ac6cf521283f",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
